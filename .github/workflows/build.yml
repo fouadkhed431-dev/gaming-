@@ -23,14 +23,19 @@ jobs:
       - name: Unzip project
         run: unzip -q domino_party.zip
 
-      - name: Generate Android platform and add permissions
+      - name: Create Android platform
         working-directory: domino_party
-        run: | flutter create --platforms=android --project-name domino_party . M=android/app/src/main/AndroidManifest.xml sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n <uses-permission android:name="android.permission.CAMERA"/>\n <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n <application android:usesCleartextTraffic="true"#' "$M" cat "$M" 
+        run: flutter create --platforms=android --project-name domino_party .
+
+      - name: Add permissions
+        working-directory: domino_party
+        run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/><application android:usesCleartextTraffic="true"|' android/app/src/main/AndroidManifest.xml
+
       - name: Get packages
         working-directory: domino_party
         run: flutter pub get
 
-      - name: Run tests (non-blocking)
+      - name: Run tests
         working-directory: domino_party
         continue-on-error: true
         run: flutter test
