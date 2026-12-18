@@ -27,9 +27,9 @@ jobs:
         working-directory: domino_party
         run: flutter create --platforms=android --project-name domino_party . && rm -f test/widget_test.dart
 
-      - name: Add permissions
+      - name: Setup Android (name and permissions)
         working-directory: domino_party
-        run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/><application android:usesCleartextTraffic="true"|' android/app/src/main/AndroidManifest.xml
+        run: bash tool/setup_android.sh
 
       - name: Get packages
         working-directory: domino_party
